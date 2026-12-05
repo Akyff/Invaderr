@@ -5,27 +5,31 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:Invader"
       mc:Ignorable="d" 
-      d:DesignHeight="450" d:DesignWidth="800"
+      d:DesignHeight="410" d:DesignWidth="800"
       Title="MenuStrona"
       Background="White">
 
     <Grid>
-        <StackPanel Orientation="Vertical">
-            <Label Content="WITAJ W INVADER" FontSize="40" Height="70" Width="340" Margin="0,70,0,0" />
-            
-            <Button Click="Przelaczenie"  
-                    Content="Graj"  
-                    FontSize="40"
-                    Height="70"
-                    Width="220"
-                    Margin="0,70,0,0"/>
-            
+        <StackPanel Orientation="Vertical"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center">
+            <Label Content="WITAJ W INVADER"
+               FontSize="40"
+               HorizontalContentAlignment="Center"/>
+
+            <Button Content="Graj"
+                Click="Przelaczenie"
+                FontSize="40"
+                Height="70"
+                Width="220"
+                Margin="0,40,0,0"/>
+
             <Button Content="Zamknij"
-                    Click="Zamknij"
-                    FontSize="40"
-                    Height="70"
-                    Width="220" 
-                    Margin="0,70,0,0"/>
+                Click="Zamknij"
+                FontSize="40"
+                Height="70"
+                Width="220"
+                Margin="0,20,0,0"/>
         </StackPanel>
 
     </Grid>
