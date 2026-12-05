@@ -30,5 +30,9 @@ namespace Invader
         {
             NavigationService?.Navigate(new GraStrona());
         }
+        private void Zamknij(object sender, RoutedEventArgs e)
+        {
+            Application.Current.Shutdown();
+        }
     }
 }
