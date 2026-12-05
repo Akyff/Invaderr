@@ -29,24 +29,30 @@ namespace Invader
             GraczElement = Gracz;
             PrzeciwnikElement = Przeciwnik;
 
-            // Zamiast this.KeyDown podpinamy Loaded i Unloaded
             this.Loaded += GraStrona_Loaded;
             this.Unloaded += GraStrona_Unloaded;
         }
 
         private void GraStrona_Loaded(object sender, RoutedEventArgs e)
         {
-            // Podpinamy klawiaturę pod główne okno aplikacji
             var okno = Window.GetWindow(this);
+
             if (okno != null)
             {
+                okno.KeyDown -= Okno_KeyDown;
                 okno.KeyDown += Okno_KeyDown;
             }
 
             if (_timerPociskow == null)
             {
-                _timerPociskow = new DispatcherTimer(DispatcherPriority.Normal, this.Dispatcher);
-                _timerPociskow.Interval = TimeSpan.FromMilliseconds(16);
+                _timerPociskow = new DispatcherTimer(
+                    DispatcherPriority.Normal,
+                    this.Dispatcher
+                );
+
+                _timerPociskow.Interval =
+                    TimeSpan.FromMilliseconds(16);
+
                 _timerPociskow.Tick += RuchPociskow;
             }
 
@@ -55,8 +61,8 @@ namespace Invader
 
         private void GraStrona_Unloaded(object sender, RoutedEventArgs e)
         {
-            // Sprzątamy po opuszczeniu strony (np. powrót do menu)
             var okno = Window.GetWindow(this);
+
             if (okno != null)
             {
                 okno.KeyDown -= Okno_KeyDown;
@@ -67,7 +73,10 @@ namespace Invader
 
         private void Okno_KeyDown(object sender, KeyEventArgs e)
         {
-            ObsluzKlawisz(e);
+            if (e.Key != Key.Escape)
+            {
+                ObsluzKlawisz(e);
+            }
         }
 
         public void ObsluzKlawisz(KeyEventArgs e)

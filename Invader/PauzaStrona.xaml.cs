@@ -24,5 +24,19 @@ namespace Invader
         {
             InitializeComponent();
         }
+
+        private void Powrot(object sender, EventArgs e)
+        {
+            if (NavigationService != null &&
+                NavigationService.CanGoBack)
+            {
+                NavigationService.GoBack();
+            }
+        }
+
+        private void Powrot_Menu(object sender, EventArgs e)
+        {
+            NavigationService?.Navigate(new MenuStrona());
+        }
     }
 }

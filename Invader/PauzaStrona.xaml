@@ -6,9 +6,13 @@
       xmlns:local="clr-namespace:Invader"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
-      Title="PauzaStrona">
+      Title="PauzaStrona"
+      Background="White">
 
     <Grid>
-        
+        <Button Click="Powrot" Content="Powrot do Gry" HorizontalAlignment="Center" Margin="0,139,0,0" VerticalAlignment="Top" Height="63" Width="154" FontSize="20"/>
+        <Button Click="Powrot_Menu" Content="Powrot do Menu" HorizontalAlignment="Center" Margin="0,255,0,0" VerticalAlignment="Top" Height="63" Width="154" FontSize="20"/>
+        <Label Content="PAUZA" HorizontalAlignment="Center" Margin="0,50,0,0" VerticalAlignment="Top" Width="130" FontSize="40"/>
+
     </Grid>
 </Page>
