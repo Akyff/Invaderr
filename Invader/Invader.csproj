@@ -73,6 +73,7 @@
     <Compile Include="LogikaGry\Pociski.cs" />
     <Compile Include="LogikaGry\Przeciwnicy.cs" />
     <Compile Include="LogikaGry\Respawn.cs" />
+    <Compile Include="LogikaGry\RuchPrzeciwnika.cs" />
     <Compile Include="LogikaGry\Sterowanie.cs" />
     <Compile Include="LogikaGry\Wyniki.cs" />
     <Compile Include="MainWindow.xaml.cs">

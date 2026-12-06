@@ -72,6 +72,8 @@ namespace Invader
             {
                 _timerRespawnu.Start();
             }
+
+            UruchomRuchPrzeciwnika();
         }
 
         private void GraStrona_Unloaded(object sender, RoutedEventArgs e)
@@ -85,6 +87,7 @@ namespace Invader
 
             _timerPociskow?.Stop();
             _timerRespawnu?.Stop();
+            _timerRuchuPrzeciwnika?.Stop();
         }
     }
 }
