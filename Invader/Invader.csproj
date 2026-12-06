@@ -121,7 +121,9 @@
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <Resource Include="IMG\MenuBG.png" />
+  </ItemGroup>
   <ItemGroup>
     <Resource Include="IMG\BG1.png" />
     <Resource Include="IMG\BG2.png" />

@@ -6,30 +6,49 @@
       xmlns:local="clr-namespace:Invader"
       mc:Ignorable="d" 
       d:DesignHeight="410" d:DesignWidth="800"
+      MinHeight="400"
       Title="MenuStrona"
       Background="White">
 
     <Grid>
+        <Grid.Background>
+            <ImageBrush ImageSource="/IMG/MenuBG.png" Stretch="UniformToFill"></ImageBrush>
+        </Grid.Background>
         <StackPanel Orientation="Vertical"
-                HorizontalAlignment="Center"
-                VerticalAlignment="Center">
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Width="400">
+            <StackPanel.Background>
+                <SolidColorBrush Color="#63A63B" Opacity="0.5"></SolidColorBrush>
+            </StackPanel.Background>
+
             <Label Content="WITAJ W INVADER"
-               FontSize="40"
-               HorizontalContentAlignment="Center"/>
+                   FontSize="35"
+                   Foreground="#DE2B2B"
+                   FontWeight="Bold"
+                   HorizontalContentAlignment="Center">
+                <Label.Effect>
+                    <DropShadowEffect Color="Black"
+                          BlurRadius="3"
+                          ShadowDepth="0"
+                          Direction="0"
+                          Opacity="1"/>
+                </Label.Effect>
+            </Label>
 
             <Button Content="Graj"
                 Click="Przelaczenie"
-                FontSize="40"
-                Height="70"
-                Width="220"
-                Margin="0,40,0,0"/>
-
-            <Button Content="Zamknij"
-                Click="Zamknij"
-                FontSize="40"
+                FontSize="35"
                 Height="70"
                 Width="220"
                 Margin="0,20,0,0"/>
+            
+            <Button Content="Zamknij"
+                Click="Zamknij"
+                FontSize="35"
+                Height="70"
+                Width="220"
+                Margin="0,20,0,20"/>
         </StackPanel>
 
     </Grid>

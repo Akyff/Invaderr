@@ -6,10 +6,7 @@
       xmlns:local="clr-namespace:Invader"
       mc:Ignorable="d"
       Title="MainWindow"
-      Height="413"
-      Width="790"
       Background="White">
-
     <Grid>
         <Image Source="/IMG/BG1.png"
                Stretch="UniformToFill"
@@ -68,8 +65,8 @@
                    Foreground="White"
                    Content="Wynik: 0"
                    Height="38"
-                   Canvas.Left="635"
-                   Canvas.Top="27"
+                   Canvas.Right="50"
+                   Canvas.Top="30"
                    Width="124"/>
 
             <Label x:Name="HPPrzeciwnika"
