@@ -1,4 +1,5 @@
-﻿using System.Windows;
+﻿
+using System.Windows;
 using System.Windows.Controls;
 
 namespace Invader
@@ -38,11 +39,16 @@ namespace Invader
 
             przeciwnikHP -= obrazenia;
 
-            if (przeciwnikHP <= 0 && PrzeciwnikElement != null)
-            {
+            if (przeciwnikHP < 0)
                 przeciwnikHP = 0;
 
+            HPPrzeciwnika.Content = "HP: " + przeciwnikHP;
+
+            if (przeciwnikHP <= 0 && PrzeciwnikElement != null)
+            {
                 PrzeciwnikElement.Visibility = Visibility.Collapsed;
+
+                HPPrzeciwnika.Visibility = Visibility.Collapsed;
 
                 DodajPunkty(10);
 

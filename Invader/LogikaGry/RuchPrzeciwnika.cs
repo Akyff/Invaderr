@@ -22,7 +22,6 @@ namespace Invader
                 _timerRuchuPrzeciwnika.Interval =
                     TimeSpan.FromMilliseconds(30);
 
-                // TOGO BRAKOWAŁO!
                 _timerRuchuPrzeciwnika.Tick += RuchPrzeciwnika;
             }
 
@@ -64,6 +63,18 @@ namespace Invader
             }
 
             Canvas.SetLeft(PrzeciwnikElement, x);
+
+            double szerokoscLabela = HPPrzeciwnika.ActualWidth;
+
+            Canvas.SetLeft(
+                HPPrzeciwnika,
+                x + (szerokosc / 2) - (szerokoscLabela / 2)
+            );
+
+            Canvas.SetTop(
+                HPPrzeciwnika,
+                Canvas.GetTop(PrzeciwnikElement) - 30
+            );
         }
     }
 }

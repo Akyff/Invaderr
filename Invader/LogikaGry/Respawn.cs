@@ -35,7 +35,10 @@ namespace Invader
             _oczekujeNaRespawn = false;
 
             Canvas.SetLeft(PrzeciwnikElement, nowyX);
-            Canvas.SetTop(PrzeciwnikElement, 50);
+            Canvas.SetTop(PrzeciwnikElement, 103);
+
+            HPPrzeciwnika.Content = "HP: 100";
+            HPPrzeciwnika.Visibility = Visibility.Visible;
 
             PrzeciwnikElement.Visibility = Visibility.Visible;
         }
