@@ -70,6 +70,11 @@
     <Compile Include="GraStrona.xaml.cs">
       <DependentUpon>GraStrona.xaml</DependentUpon>
     </Compile>
+    <Compile Include="LogikaGry\Pociski.cs" />
+    <Compile Include="LogikaGry\Przeciwnicy.cs" />
+    <Compile Include="LogikaGry\Respawn.cs" />
+    <Compile Include="LogikaGry\Sterowanie.cs" />
+    <Compile Include="LogikaGry\Wyniki.cs" />
     <Compile Include="MainWindow.xaml.cs">
       <DependentUpon>MainWindow.xaml</DependentUpon>
       <SubType>Code</SubType>

@@ -10,6 +10,6 @@
         <Rectangle x:Name="Gracz" Height="50" Stroke="Black" Width="51" Fill="Black" Canvas.Left="359" Canvas.Top="270" HorizontalAlignment="Left" VerticalAlignment="Center"/>
         <Rectangle x:Name="Przeciwnik" Height="50" Stroke="Black" Width="51" Fill="Red" Canvas.Left="215" Canvas.Top="103" HorizontalAlignment="Left" VerticalAlignment="Top"/>
         <Rectangle x:Name="PociskWzorzec" Width="10" Height="22" Fill="Red" Stroke="DarkRed" Visibility="Collapsed"/>
-        <Label x:Name="Wynik" Content="SCORE: 0" Height="38" Canvas.Left="635" Canvas.Top="27" Width="124"/>
+        <Label x:Name="Wynik" Content="Wynik: 0" Height="38" Canvas.Left="635" Canvas.Top="27" Width="124"/>
     </Canvas>
 </Page>
