@@ -6,7 +6,8 @@
       xmlns:local="clr-namespace:Invader"
       mc:Ignorable="d"
       Title="MainWindow"
-      Background="White">
+      Background="White"
+      >
     <Grid>
         <Image Source="/IMG/BG1.png"
                Stretch="UniformToFill"
@@ -60,6 +61,23 @@
                        Fill="Red"
                        Stroke="DarkRed"
                        Visibility="Collapsed"/>
+
+            <Label x:Name="ZyciaGracza"
+                       Content="ŻYCIA: 3"
+                       Foreground="White"
+                       FontSize="18"
+                       FontWeight="Bold"
+                       Canvas.Left="20"
+                       Canvas.Top="20"/>
+
+            <Label x:Name="GameOver"
+                       Content="GAME OVER"
+                       Foreground="Red"
+                       FontSize="40"
+                       FontWeight="Bold"
+                       Visibility="Collapsed"
+                       Canvas.Left="280"
+                       Canvas.Top="170"/>
 
             <Label x:Name="Wynik"
                    Foreground="White"
