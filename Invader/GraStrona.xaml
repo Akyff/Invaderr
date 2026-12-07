@@ -11,7 +11,8 @@
         <Rectangle x:Name="Gracz" Height="50" Stroke="Black" Width="51" Fill="Black" Canvas.Left="359" Canvas.Top="270" HorizontalAlignment="Left" VerticalAlignment="Center"/>
         <Rectangle x:Name="Przeciwnik" Height="50" Stroke="Black" Width="51" Fill="Red" Canvas.Left="359" Canvas.Top="103" HorizontalAlignment="Left" VerticalAlignment="Center"/>
         <Rectangle x:Name="PociskWzorzec" Width="10" Height="22" Fill="Red" Stroke="DarkRed" Visibility="Collapsed"/>
-        <Label x:Name="Wynik" Content="Wynik: 0" Height="38" Canvas.Left="635" Canvas.Top="27" Width="124"/>
+        <Label x:Name="Wynik" Content="Wynik: 0" Height="38" Canvas.Left="635" Canvas.Top="27" Width="124" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Top"/>
+        <Label x:Name="ZyciaGracza" Content="ZYCIA: 3" Height="38" Canvas.Left="62" Canvas.Top="324" Width="87" FontSize="20" HorizontalAlignment="Left" VerticalAlignment="Center"/>
         <Label x:Name="HPPrzeciwnika" Content="HP: 100" Foreground="Black" FontWeight="Bold" FontSize="13" Canvas.Left="356" Canvas.Top="76"/>
     </Canvas>
 </Page>
