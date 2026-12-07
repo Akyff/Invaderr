@@ -19,14 +19,13 @@ namespace Invader
         protected double predkoscPocisku = 12;
         protected int przeciwnikHP = 100;
         protected int score = 0;
+        protected int zyciaGracza = 3;
+        private bool _graZakonczona = false;
+        private bool _oczekujeNaRespawn = false;
         private readonly List<Rectangle> _pociski = new List<Rectangle>();
-
         private DispatcherTimer _timerPociskow;
         private DispatcherTimer _timerRespawnu;
-
         private readonly Random _losowanie = new Random();
-
-        private bool _oczekujeNaRespawn = false;
 
         public GraStrona()
         {
@@ -41,6 +40,10 @@ namespace Invader
             _timerRespawnu = new DispatcherTimer();
             _timerRespawnu.Interval = TimeSpan.FromSeconds(1);
             _timerRespawnu.Tick += RespawnPrzeciwnika;
+
+            _timerStrzalowPrzeciwnika = new DispatcherTimer();
+            _timerStrzalowPrzeciwnika.Interval = TimeSpan.FromSeconds(1.5);
+            _timerStrzalowPrzeciwnika.Tick += StrzelaniePrzeciwnika;
         }
 
         private void GraStrona_Loaded(object sender, RoutedEventArgs e)
@@ -74,6 +77,8 @@ namespace Invader
             }
 
             UruchomRuchPrzeciwnika();
+            UruchomRuchPociskowPrzeciwnika();
+            _timerStrzalowPrzeciwnika.Start();
         }
 
         private void GraStrona_Unloaded(object sender, RoutedEventArgs e)
@@ -88,6 +93,7 @@ namespace Invader
             _timerPociskow?.Stop();
             _timerRespawnu?.Stop();
             _timerRuchuPrzeciwnika?.Stop();
+            _timerStrzalowPrzeciwnika?.Stop();
         }
     }
 }

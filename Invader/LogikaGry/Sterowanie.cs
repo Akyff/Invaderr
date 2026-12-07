@@ -20,6 +20,8 @@ namespace Invader
         {
             if (GraczElement == null || PlanszaGry == null)
                 return;
+            if (_graZakonczona)
+                return;
 
             double x = Canvas.GetLeft(GraczElement);
             double y = Canvas.GetTop(GraczElement);

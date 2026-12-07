@@ -75,6 +75,7 @@
     <Compile Include="LogikaGry\Respawn.cs" />
     <Compile Include="LogikaGry\RuchPrzeciwnika.cs" />
     <Compile Include="LogikaGry\Sterowanie.cs" />
+    <Compile Include="LogikaGry\StrzalyPrzeciwnika.cs" />
     <Compile Include="LogikaGry\Wyniki.cs" />
     <Compile Include="MainWindow.xaml.cs">
       <DependentUpon>MainWindow.xaml</DependentUpon>
@@ -122,7 +123,11 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="IMG\" />
+    <Resource Include="IMG\MenuBG.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="IMG\BG1.png" />
+    <Resource Include="IMG\BG2.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
