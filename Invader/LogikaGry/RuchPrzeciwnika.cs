@@ -8,73 +8,54 @@ namespace Invader
 {
     public partial class GraStrona
     {
-        private DispatcherTimer _timerRuchuPrzeciwnika;
+        private DispatcherTimer _timerRuchuWieluPrzeciwnikow;
 
-        private double _kierunekPrzeciwnika = 1;
-        private double _predkoscPrzeciwnika = 3;
-
-        private void UruchomRuchPrzeciwnika()
+        private void UruchomRuchPrzeciwnikow()
         {
-            if (_timerRuchuPrzeciwnika == null)
+            if (_timerRuchuWieluPrzeciwnikow == null)
             {
-                _timerRuchuPrzeciwnika = new DispatcherTimer();
+                _timerRuchuWieluPrzeciwnikow =
+                    new DispatcherTimer();
 
-                _timerRuchuPrzeciwnika.Interval =
+                _timerRuchuWieluPrzeciwnikow.Interval =
                     TimeSpan.FromMilliseconds(30);
 
-                _timerRuchuPrzeciwnika.Tick += RuchPrzeciwnika;
+                _timerRuchuWieluPrzeciwnikow.Tick +=
+                    RuchWieluPrzeciwnikow;
             }
 
-            _timerRuchuPrzeciwnika.Start();
+            _timerRuchuWieluPrzeciwnikow.Start();
         }
 
-        private void RuchPrzeciwnika(object sender, EventArgs e)
+        private void RuchWieluPrzeciwnikow(
+            object sender, EventArgs e)
         {
-            if (PrzeciwnikElement == null ||
-                PlanszaGry == null ||
-                PrzeciwnikElement.Visibility != Visibility.Visible)
-                return;
-
-            double x = Canvas.GetLeft(PrzeciwnikElement);
-
-            if (double.IsNaN(x))
-                x = 0;
-
-            double szerokosc = PrzeciwnikElement.ActualWidth > 0
-                ? PrzeciwnikElement.ActualWidth
-                : PrzeciwnikElement.Width;
-
-            double maxX = PlanszaGry.ActualWidth - szerokosc;
-
-            if (maxX <= 0)
-                return;
-
-            x += _predkoscPrzeciwnika * _kierunekPrzeciwnika;
-
-            if (x >= maxX)
+            foreach (PrzeciwnikDane p in _przeciwnicy)
             {
-                x = maxX;
-                _kierunekPrzeciwnika = -1;
+                double x = Canvas.GetLeft(p.Wyglad);
+
+                double maxX =
+                    PlanszaGry.ActualWidth - p.Wyglad.Width;
+
+                if (maxX <= 0)
+                    continue;
+
+                x += p.Predkosc * p.Kierunek;
+
+                if (x >= maxX)
+                {
+                    x = maxX;
+                    p.Kierunek = -1;
+                }
+                else if (x <= 0)
+                {
+                    x = 0;
+                    p.Kierunek = 1;
+                }
+
+                Canvas.SetLeft(p.Wyglad, x);
+                Canvas.SetLeft(p.HPLabel, x - 12);
             }
-            else if (x <= 0)
-            {
-                x = 0;
-                _kierunekPrzeciwnika = 1;
-            }
-
-            Canvas.SetLeft(PrzeciwnikElement, x);
-
-            double szerokoscLabela = HPPrzeciwnika.ActualWidth;
-
-            Canvas.SetLeft(
-                HPPrzeciwnika,
-                x + (szerokosc / 2) - (szerokoscLabela / 2)
-            );
-
-            Canvas.SetTop(
-                HPPrzeciwnika,
-                Canvas.GetTop(PrzeciwnikElement) - 30
-            );
         }
     }
 }

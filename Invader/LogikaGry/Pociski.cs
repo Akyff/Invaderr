@@ -11,7 +11,8 @@ namespace Invader
     {
         private void Strzel()
         {
-            if (GraczElement == null ||
+            if (_graZakonczona ||
+                GraczElement == null ||
                 PlanszaGry == null ||
                 PociskWzorzec == null)
                 return;
@@ -49,7 +50,8 @@ namespace Invader
 
         private void RuchPociskow(object sender, EventArgs e)
         {
-            Rect? hitboxPrzeciwnika = PobierzHitboxPrzeciwnika();
+            if (_graZakonczona)
+                return;
 
             for (int i = _pociski.Count - 1; i >= 0; i--)
             {
@@ -76,17 +78,41 @@ namespace Invader
 
                 Rect hitboxPocisku = new Rect(px, py, pw, ph);
 
-                if (hitboxPrzeciwnika.HasValue &&
-                    hitboxPocisku.IntersectsWith(hitboxPrzeciwnika.Value))
+                bool trafiony = false;
+
+                for (int j = _przeciwnicy.Count - 1; j >= 0; j--)
                 {
-                    UsunPocisk(i);
+                    PrzeciwnikDane przeciwnik = _przeciwnicy[j];
 
-                    ZadajObrazeniaPrzeciwnikowi(10);
+                    double ex = Canvas.GetLeft(przeciwnik.Wyglad);
+                    double ey = Canvas.GetTop(przeciwnik.Wyglad);
 
-                    hitboxPrzeciwnika = PobierzHitboxPrzeciwnika();
+                    double ew = przeciwnik.Wyglad.ActualWidth > 0
+                        ? przeciwnik.Wyglad.ActualWidth
+                        : przeciwnik.Wyglad.Width;
 
-                    continue;
+                    double eh = przeciwnik.Wyglad.ActualHeight > 0
+                        ? przeciwnik.Wyglad.ActualHeight
+                        : przeciwnik.Wyglad.Height;
+
+                    Rect hitboxPrzeciwnika =
+                        new Rect(ex, ey, ew, eh);
+
+                    if (hitboxPocisku.IntersectsWith(hitboxPrzeciwnika))
+                    {
+                        UsunPocisk(i);
+
+                        ZadajObrazeniaWieluPrzeciwnikom(
+                            przeciwnik, 10
+                        );
+
+                        trafiony = true;
+                        break;
+                    }
                 }
+
+                if (trafiony)
+                    continue;
 
                 if (py + ph < 0)
                 {
@@ -97,6 +123,9 @@ namespace Invader
 
         private void UsunPocisk(int indeks)
         {
+            if (indeks < 0 || indeks >= _pociski.Count)
+                return;
+
             Rectangle pocisk = _pociski[indeks];
 
             PlanszaGry.Children.Remove(pocisk);

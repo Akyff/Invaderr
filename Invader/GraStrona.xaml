@@ -47,13 +47,12 @@
                        Canvas.Left="359"
                        Canvas.Top="270"/>
 
-            <Rectangle x:Name="Przeciwnik"
-                       Height="50"
-                       Width="51"
-                       Stroke="Black"
-                       Fill="Red"
-                       Canvas.Left="359"
-                       Canvas.Top="103"/>
+            <Label x:Name="LiczbaPrzeciwnikow"
+               Content="PRZECIWNICY: 0"
+               Foreground="White"
+               FontSize="15"
+               Canvas.Left="20"
+               Canvas.Top="45"/>
 
             <Rectangle x:Name="PociskWzorzec"
                        Width="10"
@@ -87,13 +86,7 @@
                    Canvas.Top="30"
                    Width="124"/>
 
-            <Label x:Name="HPPrzeciwnika"
-                   Content="HP: 100"
-                   Foreground="White"
-                   FontWeight="Bold"
-                   FontSize="13"
-                   Canvas.Left="356"
-                   Canvas.Top="76"/>
+            
 
         </Canvas>
     </Grid>

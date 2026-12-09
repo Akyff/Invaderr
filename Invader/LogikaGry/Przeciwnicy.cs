@@ -1,61 +1,126 @@
 ﻿
+using System;
+using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
+using System.Windows.Shapes;
 
 namespace Invader
 {
     public partial class GraStrona
     {
-        private Rect? PobierzHitboxPrzeciwnika()
+        private class PrzeciwnikDane
         {
-            if (PrzeciwnikElement == null || przeciwnikHP <= 0)
-                return null;
+            public Rectangle Wyglad;
+            public Label HPLabel;
 
-            double ex = Canvas.GetLeft(PrzeciwnikElement);
-            double ey = Canvas.GetTop(PrzeciwnikElement);
-
-            if (double.IsNaN(ex)) ex = 0;
-            if (double.IsNaN(ey)) ey = 0;
-
-            double ew = PrzeciwnikElement.ActualWidth > 0
-                ? PrzeciwnikElement.ActualWidth
-                : (double.IsNaN(PrzeciwnikElement.Width)
-                    ? 50
-                    : PrzeciwnikElement.Width);
-
-            double eh = PrzeciwnikElement.ActualHeight > 0
-                ? PrzeciwnikElement.ActualHeight
-                : (double.IsNaN(PrzeciwnikElement.Height)
-                    ? 50
-                    : PrzeciwnikElement.Height);
-
-            return new Rect(ex, ey, ew, eh);
+            public int HP = 100;
+            public double Kierunek = 1;
+            public double Predkosc = 2;
         }
 
-        private void ZadajObrazeniaPrzeciwnikowi(int obrazenia)
+        private readonly List<PrzeciwnikDane> _przeciwnicy =
+            new List<PrzeciwnikDane>();
+
+        private readonly Random _losowaniePrzeciwnikow =
+            new Random();
+
+        private const int MaksymalnaLiczbaPrzeciwnikow = 5;
+
+        private void DodajPrzeciwnika()
         {
-            if (przeciwnikHP <= 0)
+            if (PlanszaGry == null)
                 return;
 
-            przeciwnikHP -= obrazenia;
+            if (_przeciwnicy.Count >= MaksymalnaLiczbaPrzeciwnikow)
+                return;
 
-            if (przeciwnikHP < 0)
-                przeciwnikHP = 0;
-
-            HPPrzeciwnika.Content = "HP: " + przeciwnikHP;
-
-            if (przeciwnikHP <= 0 && PrzeciwnikElement != null)
+            Rectangle wyglad = new Rectangle
             {
-                PrzeciwnikElement.Visibility = Visibility.Collapsed;
+                Width = 51,
+                Height = 50,
+                Fill = Brushes.Red,
+                Stroke = Brushes.Black
+            };
 
-                HPPrzeciwnika.Visibility = Visibility.Collapsed;
+            Label hpLabel = new Label
+            {
+                Content = "HP: 100",
+                Foreground = Brushes.White,
+                FontWeight = FontWeights.Bold,
+                Width = 75,
+                HorizontalContentAlignment =
+                    HorizontalAlignment.Center
+            };
+
+            double maxX = Math.Max(
+                0,
+                PlanszaGry.ActualWidth - wyglad.Width
+            );
+
+            double x = _losowaniePrzeciwnikow.Next(
+                0,
+                Math.Max(1, (int)maxX + 1)
+            );
+
+            double y = _losowaniePrzeciwnikow.Next(70, 160);
+
+            PrzeciwnikDane przeciwnik = new PrzeciwnikDane
+            {
+                Wyglad = wyglad,
+                HPLabel = hpLabel,
+                HP = 100,
+                Kierunek =
+                    _losowaniePrzeciwnikow.Next(0, 2) == 0 ? -1 : 1,
+                Predkosc =
+                    _losowaniePrzeciwnikow.Next(1, 4)
+            };
+
+            Canvas.SetLeft(wyglad, x);
+            Canvas.SetTop(wyglad, y);
+
+            Canvas.SetLeft(hpLabel, x - 12);
+            Canvas.SetTop(hpLabel, y - 28);
+
+            PlanszaGry.Children.Add(wyglad);
+            PlanszaGry.Children.Add(hpLabel);
+
+            _przeciwnicy.Add(przeciwnik);
+
+            AktualizujLiczbePrzeciwnikow();
+        }
+
+        private void AktualizujLiczbePrzeciwnikow()
+        {
+            LiczbaPrzeciwnikow.Content =
+                "PRZECIWNICY: " + _przeciwnicy.Count;
+        }
+
+        private void ZadajObrazeniaWieluPrzeciwnikom(
+            PrzeciwnikDane p, int obrazenia)
+        {
+            if (p.HP <= 0)
+                return;
+
+            p.HP -= obrazenia;
+
+            if (p.HP < 0)
+                p.HP = 0;
+
+            p.HPLabel.Content = "HP: " + p.HP;
+
+            if (p.HP == 0)
+            {
+                PlanszaGry.Children.Remove(p.Wyglad);
+                PlanszaGry.Children.Remove(p.HPLabel);
+
+                _przeciwnicy.Remove(p);
 
                 DodajPunkty(10);
+                AktualizujLiczbePrzeciwnikow();
 
-                _oczekujeNaRespawn = true;
-
-                _timerRespawnu.Stop();
-                _timerRespawnu.Start();
+                ZaplanujRespawnPrzeciwnika();
             }
         }
     }

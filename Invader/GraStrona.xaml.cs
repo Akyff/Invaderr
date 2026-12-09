@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using System.Windows.Markup;
 using System.Windows.Shapes;
 using System.Windows.Threading;
 
@@ -13,18 +12,19 @@ namespace Invader
     public partial class GraStrona : Page
     {
         protected Rectangle GraczElement;
-        protected Rectangle PrzeciwnikElement;
 
         protected double predkosc = 12;
         protected double predkoscPocisku = 12;
-        protected int przeciwnikHP = 100;
         protected int score = 0;
         protected int zyciaGracza = 3;
+
         private bool _graZakonczona = false;
-        private bool _oczekujeNaRespawn = false;
-        private readonly List<Rectangle> _pociski = new List<Rectangle>();
+
+        private readonly List<Rectangle> _pociski =
+            new List<Rectangle>();
+
         private DispatcherTimer _timerPociskow;
-        private DispatcherTimer _timerRespawnu;
+
         private readonly Random _losowanie = new Random();
 
         public GraStrona()
@@ -32,18 +32,9 @@ namespace Invader
             InitializeComponent();
 
             GraczElement = Gracz;
-            PrzeciwnikElement = Przeciwnik;
 
-            this.Loaded += GraStrona_Loaded;
-            this.Unloaded += GraStrona_Unloaded;
-
-            _timerRespawnu = new DispatcherTimer();
-            _timerRespawnu.Interval = TimeSpan.FromSeconds(1);
-            _timerRespawnu.Tick += RespawnPrzeciwnika;
-
-            _timerStrzalowPrzeciwnika = new DispatcherTimer();
-            _timerStrzalowPrzeciwnika.Interval = TimeSpan.FromSeconds(1.5);
-            _timerStrzalowPrzeciwnika.Tick += StrzelaniePrzeciwnika;
+            Loaded += GraStrona_Loaded;
+            Unloaded += GraStrona_Unloaded;
         }
 
         private void GraStrona_Loaded(object sender, RoutedEventArgs e)
@@ -56,11 +47,14 @@ namespace Invader
                 okno.KeyDown += Okno_KeyDown;
             }
 
+            if (_graZakonczona)
+                return;
+
             if (_timerPociskow == null)
             {
                 _timerPociskow = new DispatcherTimer(
                     DispatcherPriority.Normal,
-                    this.Dispatcher
+                    Dispatcher
                 );
 
                 _timerPociskow.Interval =
@@ -71,14 +65,17 @@ namespace Invader
 
             _timerPociskow.Start();
 
-            if (_oczekujeNaRespawn)
+            // Przeciwnicy
+            UruchomRespawn();
+            UruchomRuchPrzeciwnikow();
+
+            if (_przeciwnicy.Count == 0)
             {
-                _timerRespawnu.Start();
+                DodajPoczatkowychPrzeciwnikow();
             }
 
-            UruchomRuchPrzeciwnika();
-            UruchomRuchPociskowPrzeciwnika();
-            _timerStrzalowPrzeciwnika.Start();
+            // Strzelanie przeciwników
+            UruchomStrzelaniePrzeciwnikow();
         }
 
         private void GraStrona_Unloaded(object sender, RoutedEventArgs e)
@@ -91,9 +88,12 @@ namespace Invader
             }
 
             _timerPociskow?.Stop();
-            _timerRespawnu?.Stop();
-            _timerRuchuPrzeciwnika?.Stop();
+
+            _timerRespawnuWielu?.Stop();
+            _timerRuchuWieluPrzeciwnikow?.Stop();
+
             _timerStrzalowPrzeciwnika?.Stop();
+            _timerRuchuPociskowPrzeciwnika?.Stop();
         }
     }
 }

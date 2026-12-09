@@ -1,46 +1,60 @@
 ﻿
 using System;
-using System.Windows;
-using System.Windows.Controls;
+using System.Windows.Threading;
 
 namespace Invader
 {
     public partial class GraStrona
     {
-        private void RespawnPrzeciwnika(object sender, EventArgs e)
-        {
-            _timerRespawnu.Stop();
+        private DispatcherTimer _timerRespawnuWielu;
 
-            if (PrzeciwnikElement == null || PlanszaGry == null)
+        private void UruchomRespawn()
+        {
+            if (_timerRespawnuWielu == null)
+            {
+                _timerRespawnuWielu = new DispatcherTimer();
+
+                _timerRespawnuWielu.Interval =
+                    TimeSpan.FromSeconds(2);
+
+                _timerRespawnuWielu.Tick += RespawnPrzeciwnika;
+            }
+        }
+
+        private void ZaplanujRespawnPrzeciwnika()
+        {
+            if (_graZakonczona)
                 return;
 
-            double szerokosc = PrzeciwnikElement.ActualWidth > 0
-                ? PrzeciwnikElement.ActualWidth
-                : PrzeciwnikElement.Width;
+            if (_timerRespawnuWielu == null)
+                UruchomRespawn();
 
-            if (PlanszaGry.ActualWidth <= szerokosc)
+            if (!_timerRespawnuWielu.IsEnabled)
+                _timerRespawnuWielu.Start();
+        }
+
+        private void RespawnPrzeciwnika(object sender, EventArgs e)
+        {
+            if (_graZakonczona)
             {
-                _oczekujeNaRespawn = true;
+                _timerRespawnuWielu.Stop();
                 return;
             }
 
-            double maxX = PlanszaGry.ActualWidth - szerokosc;
+            if (_przeciwnicy.Count < MaksymalnaLiczbaPrzeciwnikow)
+            {
+                DodajPrzeciwnika();
+            }
 
-            double nowyX = _losowanie.Next(
-                0,
-                Math.Max(1, (int)maxX + 1)
-            );
+            _timerRespawnuWielu.Stop();
+        }
 
-            przeciwnikHP = 100;
-            _oczekujeNaRespawn = false;
-
-            Canvas.SetLeft(PrzeciwnikElement, nowyX);
-            Canvas.SetTop(PrzeciwnikElement, 103);
-
-            HPPrzeciwnika.Content = "HP: 100";
-            HPPrzeciwnika.Visibility = Visibility.Visible;
-
-            PrzeciwnikElement.Visibility = Visibility.Visible;
+        private void DodajPoczatkowychPrzeciwnikow()
+        {
+            for (int i = 0; i < 3; i++)
+            {
+                DodajPrzeciwnika();
+            }
         }
     }
 }

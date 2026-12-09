@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
 using System.Windows.Shapes;
 using System.Windows.Threading;
 
@@ -10,42 +11,28 @@ namespace Invader
 {
     public partial class GraStrona
     {
-        private DispatcherTimer _timerStrzalowPrzeciwnika;
-
         private readonly List<Rectangle> _pociskiPrzeciwnika =
             new List<Rectangle>();
 
+        private DispatcherTimer _timerStrzalowPrzeciwnika;
         private DispatcherTimer _timerRuchuPociskowPrzeciwnika;
 
         private double _predkoscPociskuPrzeciwnika = 5;
 
-        private void StrzelaniePrzeciwnika(object sender, EventArgs e)
+        private void UruchomStrzelaniePrzeciwnikow()
         {
-            if (_graZakonczona ||
-                PrzeciwnikElement == null ||
-                PrzeciwnikElement.Visibility != Visibility.Visible)
-                return;
-
-            Rectangle pocisk = new Rectangle
+            if (_timerStrzalowPrzeciwnika == null)
             {
-                Width = 10,
-                Height = 20,
-                Fill = System.Windows.Media.Brushes.Orange,
-                Stroke = System.Windows.Media.Brushes.DarkRed
-            };
+                _timerStrzalowPrzeciwnika =
+                    new DispatcherTimer();
 
-            double x = Canvas.GetLeft(PrzeciwnikElement);
-            double y = Canvas.GetTop(PrzeciwnikElement);
+                _timerStrzalowPrzeciwnika.Interval =
+                    TimeSpan.FromSeconds(1.5);
 
-            Canvas.SetLeft(pocisk, x + PrzeciwnikElement.ActualWidth / 2);
-            Canvas.SetTop(pocisk, y + PrzeciwnikElement.ActualHeight);
+                _timerStrzalowPrzeciwnika.Tick +=
+                    StrzelaniePrzeciwnikow;
+            }
 
-            PlanszaGry.Children.Add(pocisk);
-            _pociskiPrzeciwnika.Add(pocisk);
-        }
-
-        private void UruchomRuchPociskowPrzeciwnika()
-        {
             if (_timerRuchuPociskowPrzeciwnika == null)
             {
                 _timerRuchuPociskowPrzeciwnika =
@@ -58,26 +45,70 @@ namespace Invader
                     RuchPociskowPrzeciwnika;
             }
 
+            _timerStrzalowPrzeciwnika.Start();
             _timerRuchuPociskowPrzeciwnika.Start();
         }
 
-        private void RuchPociskowPrzeciwnika(object sender, EventArgs e)
+        private void StrzelaniePrzeciwnikow(
+            object sender, EventArgs e)
+        {
+            if (_graZakonczona ||
+                _przeciwnicy.Count == 0)
+                return;
+
+            // Losujemy przeciwnika, który odda strzał
+            int indeks = _losowaniePrzeciwnikow.Next(
+                _przeciwnicy.Count
+            );
+
+            PrzeciwnikDane przeciwnik =
+                _przeciwnicy[indeks];
+
+            Rectangle pocisk = new Rectangle
+            {
+                Width = 10,
+                Height = 20,
+                Fill = Brushes.Orange,
+                Stroke = Brushes.DarkRed
+            };
+
+            double x = Canvas.GetLeft(przeciwnik.Wyglad);
+            double y = Canvas.GetTop(przeciwnik.Wyglad);
+
+            Canvas.SetLeft(
+                pocisk,
+                x + przeciwnik.Wyglad.Width / 2 - 5
+            );
+
+            Canvas.SetTop(
+                pocisk,
+                y + przeciwnik.Wyglad.Height
+            );
+
+            PlanszaGry.Children.Add(pocisk);
+            _pociskiPrzeciwnika.Add(pocisk);
+        }
+
+        private void RuchPociskowPrzeciwnika(
+            object sender, EventArgs e)
         {
             if (_graZakonczona)
                 return;
 
-            for (int i = _pociskiPrzeciwnika.Count - 1; i >= 0; i--)
+            for (int i = _pociskiPrzeciwnika.Count - 1;
+                 i >= 0; i--)
             {
                 Rectangle pocisk = _pociskiPrzeciwnika[i];
 
+                double x = Canvas.GetLeft(pocisk);
                 double y = Canvas.GetTop(pocisk);
+
                 y += _predkoscPociskuPrzeciwnika;
 
                 Canvas.SetTop(pocisk, y);
 
                 Rect hitboxPocisku = new Rect(
-                    Canvas.GetLeft(pocisk),
-                    y,
+                    x, y,
                     pocisk.Width,
                     pocisk.Height
                 );
@@ -85,69 +116,38 @@ namespace Invader
                 Rect hitboxGracza = new Rect(
                     Canvas.GetLeft(GraczElement),
                     Canvas.GetTop(GraczElement),
-                    GraczElement.ActualWidth,
-                    GraczElement.ActualHeight
+                    GraczElement.ActualWidth > 0
+                        ? GraczElement.ActualWidth
+                        : GraczElement.Width,
+                    GraczElement.ActualHeight > 0
+                        ? GraczElement.ActualHeight
+                        : GraczElement.Height
                 );
 
                 if (hitboxPocisku.IntersectsWith(hitboxGracza))
                 {
-                    UsunPociskPrzeciwnika(pocisk);
+                    UsunPociskPrzeciwnika(i);
                     StracZycie();
                     continue;
                 }
 
                 if (y > PlanszaGry.ActualHeight)
                 {
-                    UsunPociskPrzeciwnika(pocisk);
+                    UsunPociskPrzeciwnika(i);
                 }
             }
         }
 
-        private void UsunPociskPrzeciwnika(Rectangle pocisk)
+        private void UsunPociskPrzeciwnika(int indeks)
         {
-            PlanszaGry.Children.Remove(pocisk);
-            _pociskiPrzeciwnika.Remove(pocisk);
-        }
-
-        private void StracZycie()
-        {
-            if (_graZakonczona)
+            if (indeks < 0 ||
+                indeks >= _pociskiPrzeciwnika.Count)
                 return;
 
-            zyciaGracza--;
+            Rectangle pocisk = _pociskiPrzeciwnika[indeks];
 
-            if (zyciaGracza < 0)
-                zyciaGracza = 0;
-
-            ZyciaGracza.Content = "ŻYCIA: " + zyciaGracza;
-
-            if (zyciaGracza == 0)
-            {
-                KoniecGry();
-            }
-        }
-
-        private void KoniecGry()
-        {
-            _graZakonczona = true;
-
-            _timerStrzalowPrzeciwnika?.Stop();
-            _timerRuchuPociskowPrzeciwnika?.Stop();
-            _timerPociskow?.Stop();
-            _timerRespawnu?.Stop();
-            _timerRuchuPrzeciwnika?.Stop();
-
-            GameOver.Visibility = Visibility.Visible;
-
-            foreach (Rectangle pocisk in _pociskiPrzeciwnika)
-                PlanszaGry.Children.Remove(pocisk);
-
-            _pociskiPrzeciwnika.Clear();
-
-            foreach (Rectangle pocisk in _pociski)
-                PlanszaGry.Children.Remove(pocisk);
-
-            _pociski.Clear();
+            PlanszaGry.Children.Remove(pocisk);
+            _pociskiPrzeciwnika.RemoveAt(indeks);
         }
     }
 }
